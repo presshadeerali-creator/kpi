@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وزارة الموارد المائية والري — بوابة قياس مؤشرات الأداء المؤسسي</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & IBM Plex Sans Arabic for crisp institutional Arabic typography + Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    /**
+     * Tailwind configuration extending institutional color palette and bilingual fonts.
+     * Supports class/attribute dark mode via custom CSS variables and Tailwind utilities.
+     */
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#071426',
+              900: '#0C2340',
+              800: '#13335A',
+              700: '#1D4675',
+            },
+            tealWater: {
+              600: '#0E7490',
+              500: '#0891B2',
+              400: '#22D3EE',
+              100: '#CFFAFE',
+            },
+            goldAccent: {
+              600: '#A16207',
+              500: '#C59B27',
+              400: '#E0B843',
+              100: '#FEF9C3',
+            },
+            slateGov: {
+              850: '#1E293B',
+              750: '#334155',
+            }
+          },
+          fontFamily: {
+            arabic: ['"IBM Plex Sans Arabic"', '"Cairo"', 'sans-serif'],
+            displayAr: ['"Cairo"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+            latin: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            institutional: '0 10px 30px -10px rgba(12, 35, 64, 0.12)',
+            cardHover: '0 18px 38px -12px rgba(12, 35, 64, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       INSTITUTIONAL DESIGN TOKENS & THEME VARIABLES
+       ===================================================================== */
+    :root {
+      --bg-canvas: #F4F7FA;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #EEF3F8;
+      --text-primary: #0C2340;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-subtle: #DCE4EE;
+      --accent-primary: #0C2340;
+      --accent-water: #0E7490;
+      --accent-gold: #C59B27;
+      --header-bg: linear-gradient(135deg, #071426 0%, #0C2340 55%, #12395B 100%);
+      --grid-pattern: rgba(12, 35, 64, 0.035);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #07111E;
+      --bg-surface: #0E1D31;
+      --bg-surface-alt: #142740;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-subtle: #1E3452;
+      --accent-primary: #38BDF8;
+      --accent-water: #22D3EE;
+      --accent-gold: #E0B843;
+      --header-bg: linear-gradient(135deg, #040B14 0%, #0A192F 55%, #0F2942 100%);
+      --grid-pattern: rgba(56, 189, 248, 0.04);
+    }
+
+    /* Base typography & directional rules */
+    html[lang="ar"] body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    }
+    html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .font-display {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      background-image:
+        radial-gradient(var(--grid-pattern) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .institutional-header-bg {
+      background: var(--header-bg);
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.35s ease,
+                  border-color 0.35s ease;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -14px rgba(12, 35, 64, 0.16);
+    }
+
+    .surface-alt {
+      background-color: var(--bg-surface-alt);
+      border-color: var(--border-subtle);
+    }
+
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-secondary { color: var(--text-secondary); }
+    .text-theme-muted { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-subtle); }
+
+    /* =====================================================================
+       ANIMATIONS: SCROLL REVEAL, GAUGE STROKES & WATER WAVE ACCENTS
+       ===================================================================== */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth SVG arc & ring transitions */
+    .gauge-arc, .progress-ring-circle, .kpi-bar-fill {
+      transition: stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes subtlePulseGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    .status-dot-live {
+      animation: subtlePulseGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Tabular numerals ensure alignment during counter animations */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom scrollbar for institutional polish */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-surface-alt);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-tealWater-500/20 selection:text-tealWater-600">
+
+  <!-- =====================================================================
+       TOP INSTITUTIONAL BAR & NAVIGATION HEADER
+       ===================================================================== -->
+  <header class="institutional-header-bg text-white relative overflow-hidden border-b border-goldAccent-500/40">
+    <!-- Decorative subtle geometric watermark SVG -->
+    <svg class="pointer-events-none absolute -top-12 -end-12 w-80 h-80 opacity-10" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" stroke="#E0B843" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="100" cy="100" r="64" stroke="#22D3EE" stroke-width="1.5" />
+      <path d="M20 115 Q 60 95, 100 115 T 180 115" stroke="#E0B843" stroke-width="2" />
+      <path d="M20 132 Q 60 112, 100 132 T 180 132" stroke="#22D3EE" stroke-width="1.5" />
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 relative z-10">
+      <!-- Top Utility Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/15 text-xs sm:text-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-2.5 h-2.5 rounded-full bg-emerald-400 status-dot-live" aria-hidden="true"></span>
+          <span data-i18n="topBar.officialTag" class="text-slate-200 font-medium">
+            المنظومة الرسمية لقياس الأداء المؤسسي والبيانات المائية
+          </span>
+          <span class="hidden md:inline text-white/30">|</span>
+          <span data-i18n="topBar.cycleTag" class="hidden md:inline text-goldAccent-400 font-semibold">
+            الدورة التشغيلية: الربع الرابع ٢٠٢٦ (Q4 2026)
+          </span>
+        </div>
+
+        <!-- Controls: Language (RTL/LTR) & Theme (Light/Dark) -->
+        <div class="flex items-center gap-2">
+          <!-- Language Toggle Button -->
+          <button
+            id="langToggleBtn"
+            type="button"
+            onclick="toggleLanguage()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 text-white font-semibold transition cursor-pointer"
+            aria-label="Switch Language Arabic / English"
+          >
+            <!-- Globe / Language SVG -->
+            <svg class="w-4 h-4 text-goldAccent-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="langToggleLabel">English (EN)</span>
+          </button>
+
+          <!-- Theme Toggle Button -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            onclick="toggleTheme()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 text-white font-semibold transition cursor-pointer"
+            aria-label="Toggle Light or Dark Mode"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 text-amber-300 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span id="themeToggleLabel" data-i18n="theme.dark">الوضع الليلي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Institutional Identity & Hero Summary -->
+      <div class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex items-center gap-4">
+            <!-- Official Water & Emblem SVG -->
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 border border-goldAccent-400/50 flex items-center justify-center shrink-0 shadow-inner">
+              <svg class="w-9 h-9 text-goldAccent-400" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M24 6C24 6 11 21.5 11 30.5C11 37.68 16.82 43.5 24 43.5C31.18 43.5 37 37.68 37 30.5C37 21.5 24 6 24 6Z" stroke="currentColor" stroke-width="2.4" fill="rgba(34, 211, 238, 0.14)" />
+                <path d="M15 31C18 28.5 21 33.5 24 31C27 28.5 30 33.5 33 31" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M17 36C20 34 22 37.5 24 36C26 34.5 28 37.5 31 36" stroke="#E0B843" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <p data-i18n="hero.ministryLabel" class="text-goldAccent-400 font-bold text-sm sm:text-base tracking-wide">
+                وزارة الموارد المائية والري
+              </p>
+              <h1 data-i18n="hero.mainTitle" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-white">
+                مرصد ومؤشرات الأداء المؤسسي للموارد المائية
+              </h1>
+            </div>
+          </div>
+
+          <p data-i18n="hero.subtitle" class="text-slate-200/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+            منصة تحليلية مؤسسية لمتابعة كفاءة إدارة الموارد المائية، وصيانة المجاري المائية، والبحوث الهيدروليكية، وبرامج الترشيد وفق معايير الحوكمة والأهداف الاستراتيجية المعتمدة.
+          </p>
+
+          <!-- Quick Jump Pills -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <a href="#gauges-section" class="px-4 py-2 rounded-lg bg-tealWater-500 hover:bg-tealWater-400 text-navy-950 font-bold text-xs sm:text-sm transition">
+              <span data-i18n="nav.gauges">العدادات القياسية</span>
+            </a>
+            <a href="#kpis-section" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm transition">
+              <span data-i18n="nav.kpis">مؤشرات القطاعات (KPIs)</span>
+            </a>
+            <a href="#methodology-section" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm transition">
+              <span data-i18n="nav.methodology">المنهجية التحليلية</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Executive Snapshot Box -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span data-i18n="hero.compositeIndexTitle" class="text-xs sm:text-sm font-semibold text-cyan-200">
+                المؤشر المركب للأداء المائي
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-300/30" data-i18n="status.onTrack">
+                ضمن المسار المستهدف
+              </span>
+            </div>
+
+            <div class="flex items-baseline justify-between">
+              <div class="flex items-baseline gap-1.5">
+                <span id="heroCompositeScore" class="text-4xl sm:text-5xl font-extrabold text-white tabular-nums">88.4</span>
+                <span class="text-goldAccent-400 font-bold text-lg">%</span>
+              </div>
+              <div class="text-end">
+                <span class="block text-xs text-slate-300" data-i18n="hero.varianceVsTarget">الانحراف عن المستهدف</span>
+                <span id="heroCompositeVariance" class="text-sm font-bold text-emerald-300 tabular-nums">+2.4%</span>
+              </div>
+            </div>
+
+            <!-- Executive Composite Progress Bar -->
+            <div class="w-full h-2.5 rounded-full bg-navy-950/60 overflow-hidden border border-white/10">
+              <div id="heroCompositeBar" class="h-full rounded-full bg-gradient-to-r from-tealWater-400 via-cyan-300 to-goldAccent-400 kpi-bar-fill" style="width: 0%;"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-slate-300 pt-1">
+              <span data-i18n="hero.activeStations">محطات القياس النشطة: ١,٤٢٠ محطة</span>
+              <span data-i18n="hero.updatedLabel">تحديث دوري موثق</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
+
+    <!-- ===================================================================
+         SECTION 1: ANIMATED RADIAL GAUGES & CORE HYDROLOGICAL MEASUREMENTS
+         =================================================================== -->
+    <section id="gauges-section" class="space-y-5 reveal-item">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-theme pb-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-tealWater-600 dark:text-tealWater-400 mb-1" data-i18n="gauges.eyebrow">
+            القياسات الهيدرولوجية والتشغيلية اللحظية
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-theme-primary font-display" data-i18n="gauges.title">
+            العدادات القياسية الرئيسية ومعدلات الإنجاز
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-theme-secondary max-w-xl" data-i18n="gauges.description">
+          عرض تفاعلي متحرك لنسب كفاءة التوزيع، وجاهزية المنشآت المائية، ونسب التطابق مع الموازنة المائية المعتمدة.
+        </p>
+      </div>
+
+      <!-- 4 Animated SVG Radial Gauges Grid -->
+      <div id="radialGaugesGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <!-- Populated dynamically via JS with animated SVG semi-radial/circular gauges -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: INTERACTIVE SECTOR FILTER & STRUCTURED KPI CARDS
+         =================================================================== -->
+    <section id="kpis-section" class="space-y-6 reveal-item">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-theme pb-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-goldAccent-600 dark:text-goldAccent-400 mb-1" data-i18n="kpis.eyebrow">
+            متابعة الأداء القطاعي والمؤسسي
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-theme-primary font-display" data-i18n="kpis.title">
+            بطاقات مؤشرات الأداء الرئيسية (KPIs) حسب القطاع
+          </h2>
+          <p class="text-xs sm:text-sm text-theme-secondary mt-1" data-i18n="kpis.subtitle">
+            مقارنة تفصيلية بين خط الأساس (Baseline) والمستهدف (Target) والفعلي (Actual) مع احتساب نسبة التحقق والانحراف.
+          </p>
+        </div>
+
+        <!-- Sector Filter Summary Pill -->
+        <div id="activeSectorBadge" class="surface-alt px-4 py-2.5 rounded-xl border flex items-center gap-3 self-start lg:self-auto">
+          <svg class="w-4 h-4 text-tealWater-600 dark:text-tealWater-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+          </svg>
+          <span class="text-xs sm:text-sm font-semibold text-theme-primary" id="sectorFilterSummary">
+            جميع القطاعات (١٢ مؤشراً نشطاً)
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive Sector Filter Buttons -->
+      <div
+        id="sectorFilterBar"
+        role="tablist"
+        aria-label="Sector KPI Filter"
+        class="flex flex-wrap items-center gap-2.5"
+      >
+        <!-- Filter buttons rendered dynamically in exact bilingual order -->
+      </div>
+
+      <!-- Structured KPI Cards Grid -->
+      <div id="kpiCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- KPI Cards rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: ANALYTICAL & RESEARCH METHODOLOGY OVERVIEW
+         =================================================================== -->
+    <section id="methodology-section" class="space-y-6 reveal-item">
+      <div class="surface-card rounded-2xl p-6 sm:p-8 shadow-institutional relative overflow-hidden">
+        <!-- Subtle top accent bar -->
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-navy-900 via-tealWater-500 to-goldAccent-500"></div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-theme">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-tealWater-600 dark:text-tealWater-400 mb-1" data-i18n="method.eyebrow">
+              الإطار العلمي والحوكمة التحليلية
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-theme-primary font-display" data-i18n="method.title">
+              المنهجية البحثية والتحليلية لقياس مؤشرات الأداء
+            </h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900/10 dark:bg-sky-400/10 text-navy-900 dark:text-sky-300 border border-navy-900/15 dark:border-sky-400/20 self-start md:self-auto" data-i18n="method.standardBadge">
+            معايير القياس المؤسسي والهيدرولوجي الموحدة
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-theme-secondary leading-relaxed mt-5" data-i18n="method.intro">
+          تعتمد الوزارة منهجية علمية متكاملة تجمع بين القياس الهيدرولوجي الميداني، والنماذج الهيدروديناميكية، والتحليل الإحصائي للانحرافات لضمان موضوعية تقييم الأداء المؤسسي ودعم اتخاذ القرار المبني على الأدلة.
+        </p>
+
+        <!-- 4 Pillar Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+          <!-- Pillar 1 -->
+          <div class="surface-alt rounded-xl p-5 border space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-navy-900 text-goldAccent-400 flex items-center justify-center font-extrabold text-sm">01</div>
+            <h3 class="font-bold text-base text-theme-primary font-display" data-i18n="method.p1Title">
+              تحديد خط الأساس والمستهدف
+            </h3>
+            <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed" data-i18n="method.p1Desc">
+              احتساب خط الأساس (Baseline) من السلاسل التاريخية المعتمدة ومواءمة المستهدفات (Target) مع الخطط الخمسية والموازنة المائية السنوية.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="surface-alt rounded-xl p-5 border space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-tealWater-600 text-white flex items-center justify-center font-extrabold text-sm">02</div>
+            <h3 class="font-bold text-base text-theme-primary font-display" data-i18n="method.p2Title">
+              التحقق الهيدرولوجي والبياني
+            </h3>
+            <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed" data-i18n="method.p2Desc">
+              مراجعة القراءات الحقلية ومخرجات النماذج الهيدروليكية واستبعاد القراءات الشاذة عبر قواعد تحقق آلية وميدانية متعددة المراحل.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="surface-alt rounded-xl p-5 border space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-goldAccent-600 text-white flex items-center justify-center font-extrabold text-sm">03</div>
+            <h3 class="font-bold text-base text-theme-primary font-display" data-i18n="method.p3Title">
+              تحليل الانحرافات والتباين
+            </h3>
+            <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed" data-i18n="method.p3Desc">
+              قياس الفجوة بين القيمة الفعلية (Actual) والمستهدفة (Target) وتصنيف الأسباب الجذرية (مناخية، تشغيلية، أو هندسية) بدقة.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="surface-alt rounded-xl p-5 border space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-navy-800 text-cyan-300 flex items-center justify-center font-extrabold text-sm">04</div>
+            <h3 class="font-bold text-base text-theme-primary font-display" data-i18n="method.p4Title">
+              الأوزان النسبية والتغذية الراجعة
+            </h3>
+            <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed" data-i18n="method.p4Desc">
+              دمج المؤشرات القطاعية وفق أوزان استراتيجية لتوليد المؤشر المركب وتوجيه خطط الصيانة والترشيد في الدورة التالية.
+            </p>
+          </div>
+        </div>
+
+        <!-- Formula Strip -->
+        <div class="mt-6 pt-5 border-t border-theme flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2 text-theme-secondary">
+            <span class="font-bold text-theme-primary" data-i18n="method.formulaLabel">معادلة نسبة التحقق المعيارية:</span>
+            <code class="px-3 py-1.5 rounded-lg surface-alt border font-mono text-tealWater-600 dark:text-tealWater-400 font-semibold" dir="ltr">
+              Attainment (%) = ((Actual - Baseline) / (Target - Baseline)) × 100
+            </code>
+          </div>
+          <span class="text-theme-muted" data-i18n="method.formulaNote">
+            * تُضبط حدود المؤشرات العكسية (مثل الفاقد أو الانحراف) وفق الاتجاه المرغوب للقطاع.
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       INSTITUTIONAL FOOTER
+       ===================================================================== -->
+  <footer class="institutional-header-bg text-slate-200 border-t border-goldAccent-500/30 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-goldAccent-400"></span>
+        <span data-i18n="footer.ministry">وزارة الموارد المائية والري — الإدارة المركزية لمتابعة وتقييم الأداء</span>
+      </div>
+      <div class="text-slate-300" data-i18n="footer.rights">
+        جميع الحقوق محفوظة © ٢٠٢٦ • بوابة مؤشرات الأداء المؤسسي
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION STATE, BILINGUAL DICTIONARY, DATA & RENDERING ENGINE
+       ===================================================================== -->
+  <script>
+    /**
+     * Central application state for language ('ar' | 'en'), theme ('light' | 'dark'),
+     * and selected sector filter ('all' or specific sector key).
+     */
+    const AppState = {
+      lang: 'ar',
+      theme: 'light',
+      selectedSector: 'all'
+    };
+
+    /**
+     * Bilingual translations dictionary for static UI elements.
+     */
+    const I18N = {
+      ar: {
+        pageTitle: 'وزارة الموارد المائية والري — بوابة قياس مؤشرات الأداء المؤسسي',
+        'topBar.officialTag': 'المنظومة الرسمية لقياس الأداء المؤسسي والبيانات المائية',
+        'topBar.cycleTag': 'الدورة التشغيلية: الربع الرابع ٢٠٢٦ (Q4 2026)',
+        langToggleLabel: 'English (EN)',
+        'theme.dark': 'الوضع الليلي',
+        'theme.light': 'الوضع النهاري',
+        'hero.ministryLabel': 'وزارة الموارد المائية والري',
+        'hero.mainTitle': 'مرصد ومؤشرات الأداء المؤسسي للموارد المائية',
+        'hero.subtitle': 'منصة تحليلية مؤسسية لمتابعة كفاءة إدارة الموارد المائية، وصيانة المجاري المائية، والبحوث الهيدروليكية، وبرامج الترشيد وفق معايير الحوكمة والأهداف الاستراتيجية المعتمدة.',
+        'nav.gauges': 'العدادات القياسية',
+        'nav.kpis': 'مؤشرات القطاعات (KPIs)',
+        'nav.methodology': 'المنهجية التحليلية',
+        'hero.compositeIndexTitle': 'المؤشر المركب للأداء المائي',
+        'status.onTrack': 'ضمن المسار المستهدف',
+        'status.watch': 'تحت المتابعة الدقيقة',
+        'status.exceeded': 'تجاوز المستهدف',
+        'hero.varianceVsTarget': 'الانحراف عن المستهدف',
+        'hero.activeStations': 'محطات القياس النشطة: ١,٤٢٠ محطة',
+        'hero.updatedLabel': 'تحديث دوري موثق',
+        'gauges.eyebrow': 'القياسات الهيدرولوجية والتشغيلية اللحظية',
+        'gauges.title': 'العدادات القياسية الرئيسية ومعدلات الإنجاز',
+        'gauges.description': 'عرض تفاعلي متحرك لنسب كفاءة التوزيع، وجاهزية المنشآت المائية، ونسب التطابق مع الموازنة المائية المعتمدة.',
+        'kpis.eyebrow': 'متابعة الأداء القطاعي والمؤسسي',
+        'kpis.title': 'بطاقات مؤشرات الأداء الرئيسية (KPIs) حسب القطاع',
+        'kpis.subtitle': 'مقارنة تفصيلية بين خط الأساس (Baseline) والمستهدف (Target) والفعلي (Actual) مع احتساب نسبة التحقق والانحراف.',
+        'method.eyebrow': 'الإطار العلمي والحوكمة التحليلية',
+        'method.title': 'المنهجية البحثية والتحليلية لقياس مؤشرات الأداء',
+        'method.standardBadge': 'معايير القياس المؤسسي والهيدرولوجي الموحدة',
+        'method.intro': 'تعتمد الوزارة منهجية علمية متكاملة تجمع بين القياس الهيدرولوجي الميداني، والنماذج الهيدروديناميكية، والتحليل الإحصائي للانحرافات لضمان موضوعية تقييم الأداء المؤسسي ودعم اتخاذ القرار المبني على الأدلة.',
+        'method.p1Title': 'تحديد خط الأساس والمستهدف',
+        'method.p1Desc': 'احتساب خط الأساس (Baseline) من السلاسل التاريخية المعتمدة ومواءمة المستهدفات (Target) مع الخطط الخمسية والموازنة المائية السنوية.',
+        'method.p2Title': 'التحقق الهيدرولوجي والبياني',
+        'method.p2Desc': 'مراجعة القراءات الحقلية ومخرجات النماذج الهيدروليكية واستبعاد القراءات الشاذة عبر قواعد تحقق آلية وميدانية متعددة المراحل.',
+        'method.p3Title': 'تحليل الانحرافات والتباين',
+        'method.p3Desc': 'قياس الفجوة بين القيمة الفعلية (Actual) والمستهدفة (Target) وتصنيف الأسباب الجذرية (مناخية، تشغيلية، أو هندسية) بدقة.',
+        'method.p4Title': 'الأوزان النسبية والتغذية الراجعة',
+        'method.p4Desc': 'دمج المؤشرات القطاعية وفق أوزان استراتيجية لتوليد المؤشر المركب وتوجيه خطط الصيانة والترشيد في الدورة التالية.',
+        'method.formulaLabel': 'معادلة نسبة التحقق المعيارية:',
+        'method.formulaNote': '* تُضبط حدود المؤشرات العكسية (مثل الفاقد أو الانحراف) وفق الاتجاه المرغوب للقطاع.',
+        'footer.ministry': 'وزارة الموارد المائية والري — الإدارة المركزية لمتابعة وتقييم الأداء',
+        'footer.rights': 'جميع الحقوق محفوظة © ٢٠٢٦ • بوابة مؤشرات الأداء المؤسسي',
+        baselineLabel: 'خط الأساس',
+        targetLabel: 'المستهدف',
+        actualLabel: 'الفعلي',
+        varianceLabel: 'الانحراف',
+        attainmentLabel: 'نسبة التحقق',
+        allSectorsSummary: (count) => `جميع القطاعات (${toLocalizedDigits(count)} مؤشرات نشطة)`,
+        sectorSummary: (name, count) => `${name} (${toLocalizedDigits(count)} مؤشرات)`
+      },
+      en: {
+        pageTitle: 'Ministry of Water Resources & Irrigation — Institutional KPI Portal',
+        'topBar.officialTag': 'Official Institutional KPI & Hydrological Performance System',
+        'topBar.cycleTag': 'Reporting Cycle: Q4 2026',
+        langToggleLabel: 'العربية (عربي)',
+        'theme.dark': 'Dark Mode',
+        'theme.light': 'Light Mode',
+        'hero.ministryLabel': 'Ministry of Water Resources and Irrigation',
+        'hero.mainTitle': 'Institutional Water Resources KPI Observatory',
+        'hero.subtitle': 'An institutional analytics portal tracking water allocation efficiency, canal maintenance, hydraulic research, and conservation programs under formal governance standards.',
+        'nav.gauges': 'Radial Gauges',
+        'nav.kpis': 'Sector KPIs',
+        'nav.methodology': 'Methodology',
+        'hero.compositeIndexTitle': 'Composite Water Performance Index',
+        'status.onTrack': 'On Target',
+        'status.watch': 'Watchlist',
+        'status.exceeded': 'Exceeded Target',
+        'hero.varianceVsTarget': 'Variance vs. Target',
+        'hero.activeStations': 'Active Telemetry Stations: 1,420',
+        'hero.updatedLabel': 'Verified Periodic Sync',
+        'gauges.eyebrow': 'Real-Time Hydrological & Operational Measurements',
+        'gauges.title': 'Core Radial Gauges & Attainment Rates',
+        'gauges.description': 'Animated visual gauges presenting distribution efficiency, hydraulic structure readiness, and water budget alignment.',
+        'kpis.eyebrow': 'Sectoral & Institutional Performance Tracking',
+        'kpis.title': 'Key Performance Indicator (KPI) Cards by Sector',
+        'kpis.subtitle': 'Structured comparison of Baseline, Target, and Actual values with attainment progress and variance calculation.',
+        'method.eyebrow': 'Research Framework & Analytical Governance',
+        'method.title': 'Analytical & Research Methodology for KPI Measurement',
+        'method.standardBadge': 'Unified Institutional & Hydrological Standards',
+        'method.intro': 'The Ministry applies a structured methodology combining field hydrology measurements, hydrodynamic modeling, and statistical variance analysis to ensure objective performance evaluation and evidence-based decision-making.',
+        'method.p1Title': 'Baseline & Target Calibration',
+        'method.p1Desc': 'Establishes Baselines from validated historical records and aligns Targets with multi-year plans and the annual water budget.',
+        'method.p2Title': 'Hydrological & Data Validation',
+        'method.p2Desc': 'Audits field telemetry and hydraulic model outputs, filtering anomalies through multi-stage automated and engineering checks.',
+        'method.p3Title': 'Variance & Root-Cause Analysis',
+        'method.p3Desc': 'Quantifies gaps between Actual and Target performance and classifies climatic, operational, or structural drivers.',
+        'method.p4Title': 'Strategic Weights & Feedback Loop',
+        'method.p4Desc': 'Aggregates sector metrics using strategic weights into a composite index to guide future maintenance and conservation plans.',
+        'method.formulaLabel': 'Standard Attainment Formula:',
+        'method.formulaNote': '* Inverse metrics (such as water loss or deviation) are normalized according to favorable sector direction.',
+        'footer.ministry': 'Ministry of Water Resources and Irrigation — Central Department for Performance Evaluation',
+        'footer.rights': 'All Rights Reserved © 2026 • Institutional KPI Portal',
+        baselineLabel: 'Baseline',
+        targetLabel: 'Target',
+        actualLabel: 'Actual',
+        varianceLabel: 'Variance',
+        attainmentLabel: 'Attainment',
+        allSectorsSummary: (count) => `All Sectors (${count} Active KPIs)`,
+        sectorSummary: (name, count) => `${name} (${count} KPIs)`
+      }
+    };
+
+    /**
+     * Sector definitions matching the requested Arabic/English sector taxonomy.
+     */
+    const SECTORS = [
+      {
+        id: 'all',
+        ar: 'جميع القطاعات',
+        en: 'All Sectors'
+      },
+      {
+        id: 'canal-maintenance',
+        ar: 'صيانة القنوات المائية',
+        en: 'Canal Maintenance'
+      },
+      {
+        id: 'hydraulic-research',
+        ar: 'بحوث الهيدروليكا',
+        en: 'Hydraulic Research'
+      },
+      {
+        id: 'water-management',
+        ar: 'إدارة الموارد المائية',
+        en: 'Water Resources Management'
+      },
+      {
+        id: 'conservation',
+        ar: 'ترشيد الاستهلاك',
+        en: 'Water Conservation'
+      }
+    ];
+
+    /**
+     * Animated radial gauges dataset.
+     */
+    const RADIAL_GAUGES = [
+      {
+        id: 'gauge-distribution',
+        value: 91.5,
+        max: 100,
+        unit: '%',
+        color: '#0E7490',
+        arTitle: 'كفاءة توزيع المياه العادلة',
+        enTitle: 'Equitable Water Distribution',
+        arSub: 'نسبة الوفاء بالحصص المجدولة',
+        enSub: 'Scheduled quota fulfillment rate'
+      },
+      {
+        id: 'gauge-structures',
+        value: 86.8,
+        max: 100,
+        unit: '%',
+        color: '#0C2340',
+        arTitle: 'جاهزية المنشآت والقناطر',
+        enTitle: 'Barrage & Structure Readiness',
+        arSub: 'المنشآت الخاضعة للفحص والصيانة',
+        enSub: 'Inspected & serviced structures'
+      },
+      {
+        id: 'gauge-modeling',
+        value: 94.2,
+        max: 100,
+        unit: '%',
+        color: '#C59B27',
+        arTitle: 'دقة النماذج الهيدروديناميكية',
+        enTitle: 'Hydrodynamic Model Accuracy',
+        arSub: 'التطابق مع القياسات الحقلية',
+        enSub: 'Alignment with field telemetry'
+      },
+      {
+        id: 'gauge-conservation',
+        value: 81.0,
+        max: 100,
+        unit: '%',
+        color: '#0284C7',
+        arTitle: 'تحقق مستهدف الترشيد',
+        enTitle: 'Conservation Target Attainment',
+        arSub: 'وفورات المياه المحققة بالقطاعات',
+        enSub: 'Achieved sectoral water savings'
+      }
+    ];
+
+    /**
+     * Structured KPI Cards dataset across the 4 core sectors.
+     * inverse: true means lower values are better (e.g., seepage/loss rate).
+     */
+    const KPI_ITEMS = [
+      // 1. صيانة القنوات المائية (Canal Maintenance)
+      {
+        id: 'kpi-canal-lining',
+        sector: 'canal-maintenance',
+        code: 'MNT-01',
+        arTitle: 'معدل تأهيل وتبطين الترع والمجاري',
+        enTitle: 'Canal Lining & Rehabilitation Rate',
+        unitAr: 'كم',
+        unitEn: 'km',
+        baseline: 320,
+        target: 500,
+        actual: 468,
+        inverse: false,
+        status: 'onTrack',
+        arNote: 'تقدم منضبط في أطوال التبطين وفق الجدول الزمني الموسمي.',
+        enNote: 'Steady rehabilitation length progress against seasonal schedule.'
+      },
+      {
+        id: 'kpi-dredging-clearance',
+        sector: 'canal-maintenance',
+        code: 'MNT-02',
+        arTitle: 'نسبة تطهير المجاري المائية من الحشائش',
+        enTitle: 'Aquatic Weed & Silt Clearance Ratio',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 76,
+        target: 95,
+        actual: 92.5,
+        inverse: false,
+        status: 'onTrack',
+        arNote: 'تحسن ملحوظ في انسيابية الجريان قبل ذروة الاحتياجات الصيفية.',
+        enNote: 'Improved conveyance capacity ahead of peak summer demand.'
+      },
+      {
+        id: 'kpi-pump-uptime',
+        sector: 'canal-maintenance',
+        code: 'MNT-03',
+        arTitle: 'جاهزية محطات الرفع والطلمبات الرئيسية',
+        enTitle: 'Main Pumping Station Uptime',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 84,
+        target: 96,
+        actual: 97.2,
+        inverse: false,
+        status: 'exceeded',
+        arNote: 'تجاوز المستهدف بفضل الصيانة الوقائية الدورية لوحدات الضخ.',
+        enNote: 'Exceeded target through proactive preventive maintenance.'
+      },
+
+      // 2. بحوث الهيدروليكا (Hydraulic Research)
+      {
+        id: 'kpi-flood-forecast',
+        sector: 'hydraulic-research',
+        code: 'HYD-01',
+        arTitle: 'دقة نماذج التنبؤ بالسيول والفيضانات',
+        enTitle: 'Flood & Flash-Flood Forecast Precision',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 78,
+        target: 92,
+        actual: 93.4,
+        inverse: false,
+        status: 'exceeded',
+        arNote: 'تحسين معايرة رادارات الاستشعار ونماذج الجريان السطحي.',
+        enNote: 'Enhanced calibration of remote sensing & runoff models.'
+      },
+      {
+        id: 'kpi-sediment-calibration',
+        sector: 'hydraulic-research',
+        code: 'HYD-02',
+        arTitle: 'نسبة معايرة نماذج الإرساب والنحر',
+        enTitle: 'Sedimentation & Scour Model Calibration',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 72,
+        target: 90,
+        actual: 86.5,
+        inverse: false,
+        status: 'onTrack',
+        arNote: 'اكتمال المسوحات القاعية لثمانية قطاعات هيدروليكية رئيسية.',
+        enNote: 'Bathymetric surveys completed across eight key hydraulic reaches.'
+      },
+      {
+        id: 'kpi-applied-studies',
+        sector: 'hydraulic-research',
+        code: 'HYD-03',
+        arTitle: 'نسبة اعتماد الدراسات التطبيقية للتشغيل',
+        enTitle: 'Applied Hydraulic Studies Operational Adoption',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 60,
+        target: 85,
+        actual: 79.0,
+        inverse: false,
+        status: 'watch',
+        arNote: 'تُستكمل حالياً اختبارات المحاكاة الفيزيائية للتوصيات المتبقية.',
+        enNote: 'Physical scale-model verification underway for remaining studies.'
+      },
+
+      // 3. إدارة الموارد المائية (Water Resources Management)
+      {
+        id: 'kpi-allocation-balance',
+        sector: 'water-management',
+        code: 'WRM-01',
+        arTitle: 'مؤشر التوازن في توزيع المقننات المائية',
+        enTitle: 'Water Allocation Equity Index',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 81,
+        target: 93,
+        actual: 91.8,
+        inverse: false,
+        status: 'onTrack',
+        arNote: 'ضبط بوابات التوزيع والمناوبات عبر منظومة القياس عن بُعد.',
+        enNote: 'Gate scheduling & rotational delivery stabilized via telemetry.'
+      },
+      {
+        id: 'kpi-groundwater-sust',
+        sector: 'water-management',
+        code: 'WRM-02',
+        arTitle: 'مؤشر استدامة الخزان الجوفي والآبار',
+        enTitle: 'Aquifer & Well Extraction Sustainability',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 74,
+        target: 88,
+        actual: 85.2,
+        inverse: false,
+        status: 'onTrack',
+        arNote: 'مراقبة مناسيب المياه الجوفية وتطبيق ضوابط السحب الآمن.',
+        enNote: 'Groundwater heads monitored with safe-yield extraction controls.'
+      },
+      {
+        id: 'kpi-conveyance-loss',
+        sector: 'water-management',
+        code: 'WRM-03',
+        arTitle: 'نسبة الفاقد والتسرب في شبكات النقل',
+        enTitle: 'Conveyance & Seepage Loss Ratio',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 18.5,
+        target: 12.0,
+        actual: 13.1,
+        inverse: true,
+        status: 'watch',
+        arNote: 'انخفاض ملموس مقارنة بخط الأساس مع استمرار معالجة النقاط الساخنة.',
+        enNote: 'Notable reduction from baseline as hotspot remediation continues.'
+      },
+
+      // 4. ترشيد الاستهلاك (Water Conservation)
+      {
+        id: 'kpi-modern-irrigation',
+        sector: 'conservation',
+        code: 'CNS-01',
+        arTitle: 'مساحة التحول لنظم الري الحديث والمطور',
+        enTitle: 'Modern Irrigation Conversion Area',
+        unitAr: 'ألف فدان',
+        unitEn: 'k Feddan',
+        baseline: 410,
+        target: 750,
+        actual: 685,
+        inverse: false,
+        status: 'onTrack',
+        arNote: 'توسع متواصل في نظم الري الموفرة للمياه بالحيازات الزراعية.',
+        enNote: 'Continued expansion of water-saving irrigation across farm holdings.'
+      },
+      {
+        id: 'kpi-treated-reuse',
+        sector: 'conservation',
+        code: 'CNS-02',
+        arTitle: 'نسبة إعادة استخدام المياه المعالجة آمناً',
+        enTitle: 'Safe Treated Water Reuse Ratio',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 64,
+        target: 84,
+        actual: 85.6,
+        inverse: false,
+        status: 'exceeded',
+        arNote: 'تجاوز المستهدف المقرر بفضل تشغيل محطات المعالجة الثلاثية المتقدمة.',
+        enNote: 'Surpassed target following commissioning of advanced treatment facilities.'
+      },
+      {
+        id: 'kpi-awareness-reach',
+        sector: 'conservation',
+        code: 'CNS-03',
+        arTitle: 'معدل التغطية بحملات التوعية والترشيد',
+        enTitle: 'Water Conservation Outreach Coverage',
+        unitAr: '%',
+        unitEn: '%',
+        baseline: 55,
+        target: 85,
+        actual: 77.5,
+        inverse: false,
+        status: 'watch',
+        arNote: 'تنفيذ ندوات إرشادية وتوعوية للمنتفعين والمدارس والجمعيات.',
+        enNote: 'Field awareness workshops ongoing with water user associations.'
+      }
+    ];
+
+    /**
+     * Converts Western Arabic numerals to Eastern Arabic numerals when in 'ar' mode.
+     * Keeps English numerals clean in 'en' mode.
+     */
+    function toLocalizedDigits(val) {
+      const str = String(val);
+      if (AppState.lang !== 'ar') return str;
+      const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return str.replace(/\d/g, (d) => arabicDigits[Number(d)]);
+    }
+
+    /**
+     * Computes normalized attainment percentage (0 - 120 capped visually) and variance vs target.
+     */
+    function computeKpiMetrics(kpi) {
+      let attainment = 0;
+      let variancePct = 0;
+
+      if (!kpi.inverse) {
+        const span = kpi.target - kpi.baseline;
+        attainment = span !== 0 ? ((kpi.actual - kpi.baseline) / span) * 100 : 100;
+        variancePct = kpi.target !== 0 ? ((kpi.actual - kpi.target) / kpi.target) * 100 : 0;
+      } else {
+        // For inverse metrics (lower is better, e.g., loss %): baseline > target
+        const span = kpi.baseline - kpi.target;
+        attainment = span !== 0 ? ((kpi.baseline - kpi.actual) / span) * 100 : 100;
+        // Positive variancePct means favorable reduction below target
+        variancePct = kpi.target !== 0 ? ((kpi.target - kpi.actual) / kpi.target) * 100 : 0;
+      }
+
+      const clampedAttainment = Math.max(0, Math.min(100, attainment));
+      return {
+        attainment: Number(attainment.toFixed(1)),
+        clampedAttainment: Number(clampedAttainment.toFixed(1)),
+        variancePct: Number(variancePct.toFixed(1))
+      };
+    }
+
+    /**
+     * Returns localized status badge styling and text.
+     */
+    function getStatusBadge(status) {
+      const dict = I18N[AppState.lang];
+      if (status === 'exceeded') {
+        return {
+          label: dict['status.exceeded'],
+          classes: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+        };
+      }
+      if (status === 'watch') {
+        return {
+          label: dict['status.watch'],
+          classes: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30'
+        };
+      }
+      return {
+        label: dict['status.onTrack'],
+        classes: 'bg-tealWater-500/15 text-tealWater-600 dark:text-tealWater-300 border-tealWater-500/30'
+      };
+    }
+
+    /**
+     * Toggles between Arabic (RTL) and English (LTR) cleanly.
+     */
+    function toggleLanguage() {
+      AppState.lang = AppState.lang === 'ar' ? 'en' : 'ar';
+      const htmlEl = document.documentElement;
+      htmlEl.lang = AppState.lang;
+      htmlEl.dir = AppState.lang === 'ar' ? 'rtl' : 'ltr';
+      applyTranslations();
+      renderAllDynamicSections(true);
+    }
+
+    /**
+     * Toggles between Light and Dark institutional modes.
+     */
+    function toggleTheme() {
+      AppState.theme = AppState.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', AppState.theme);
+      updateThemeToggleUI();
+    }
+
+    /**
+     * Updates sun/moon icon and label for theme button.
+     */
+    function updateThemeToggleUI() {
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const labelEl = document.getElementById('themeToggleLabel');
+      const dict = I18N[AppState.lang];
+
+      if (AppState.theme === 'dark') {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+        labelEl.textContent = dict['theme.light'];
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        labelEl.textContent = dict['theme.dark'];
+      }
+    }
+
+    /**
+     * Applies static data-i18n strings and document title.
+     */
+    function applyTranslations() {
+      const dict = I18N[AppState.lang];
+      document.title = dict.pageTitle;
+      document.getElementById('langToggleLabel').textContent = dict.langToggleLabel;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Localized hero composite metrics
+      const heroScore = document.getElementById('heroCompositeScore');
+      const heroVar = document.getElementById('heroCompositeVariance');
+      if (heroScore) heroScore.textContent = toLocalizedDigits('88.4');
+      if (heroVar) heroVar.textContent = `+${toLocalizedDigits('2.4')}%`;
+
+      updateThemeToggleUI();
+    }
+
+    /**
+     * Renders the 4 animated SVG radial gauges with circular progress rings.
+     */
+    function renderRadialGauges(animate = true) {
+      const container = document.getElementById('radialGaugesGrid');
+      if (!container) return;
+
+      const radius = 52;
+      const circumference = 2 * Math.PI * radius;
+
+      container.innerHTML = RADIAL_GAUGES.map((g) => {
+        const pct = Math.max(0, Math.min(100, (g.value / g.max) * 100));
+        const targetOffset = circumference - (pct / 100) * circumference;
+        const initialOffset = animate ? circumference : targetOffset;
+        const title = AppState.lang === 'ar' ? g.arTitle : g.enTitle;
+        const subtitle = AppState.lang === 'ar' ? g.arSub : g.enSub;
+
+        return `
+          <article class="surface-card rounded-2xl p-5 shadow-institutional flex flex-col items-center text-center">
+            <div class="relative w-36 h-36 flex items-center justify-center">
+              <svg class="w-36 h-36 -rotate-90" viewBox="0 0 128 128" aria-label="${title}">
+                <!-- Track Circle -->
+                <circle
+                  cx="64" cy="64" r="${radius}"
+                  fill="none"
+                  stroke="currentColor"
+                  class="text-slate-200 dark:text-slate-700/70"
+                  stroke-width="10"
+                />
+                <!-- Animated Value Ring -->
+                <circle
+                  id="ring-${g.id}"
+                  data-target-offset="${targetOffset}"
+                  cx="64" cy="64" r="${radius}"
+                  fill="none"
+                  stroke="${g.color}"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  stroke-dasharray="${circumference.toFixed(2)}"
+                  stroke-dashoffset="${initialOffset.toFixed(2)}"
+                  class="progress-ring-circle"
+                />
+              </svg>
+              <!-- Center Numeric Readout -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="gauge-counter text-2xl sm:text-[26px] font-extrabold text-theme-primary tabular-nums" data-target-val="${g.value}" data-unit="${g.unit}">
+                  ${toLocalizedDigits(animate ? 0 : g.value)}${g.unit}
+                </span>
+              </div>
+            </div>
+
+            <h3 class="mt-3 font-bold text-base text-theme-primary font-display">${title}</h3>
+            <p class="mt-1 text-xs text-theme-secondary leading-relaxed">${subtitle}</p>
+          </article>
+        `;
+      }).join('');
+
+      if (animate) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            RADIAL_GAUGES.forEach((g) => {
+              const ring = document.getElementById(`ring-${g.id}`);
+              if (ring) {
+                ring.style.strokeDashoffset = ring.getAttribute('data-target-offset');
+              }
+            });
+            animateCounters(container);
+          }, 90);
+        });
+      }
+    }
+
+    /**
+     * Renders interactive sector filter tabs.
+     */
+    function renderSectorFilterBar() {
+      const bar = document.getElementById('sectorFilterBar');
+      if (!bar) return;
+
+      bar.innerHTML = SECTORS.map((sec) => {
+        const isActive = AppState.selectedSector === sec.id;
+        const label = AppState.lang === 'ar' ? sec.ar : sec.en;
+        const count = sec.id === 'all'
+          ? KPI_ITEMS.length
+          : KPI_ITEMS.filter((k) => k.sector === sec.id).length;
+
+        const activeClasses = 'bg-navy-900 dark:bg-tealWater-500 text-white dark:text-navy-950 border-navy-900 dark:border-tealWater-500 shadow-sm';
+        const inactiveClasses = 'surface-card text-theme-primary hover:border-tealWater-500/60';
+
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectSector('${sec.id}')"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer inline-flex items-center gap-2 ${isActive ? activeClasses : inactiveClasses}"
+          >
+            <span>${label}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] tabular-nums ${isActive ? 'bg-white/20 text-white dark:text-navy-950' : 'surface-alt text-theme-secondary'}">
+              ${toLocalizedDigits(count)}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Update summary pill
+      const dict = I18N[AppState.lang];
+      const summaryEl = document.getElementById('sectorFilterSummary');
+      if (summaryEl) {
+        if (AppState.selectedSector === 'all') {
+          summaryEl.textContent = dict.allSectorsSummary(KPI_ITEMS.length);
+        } else {
+          const secObj = SECTORS.find((s) => s.id === AppState.selectedSector);
+          const secName = secObj ? (AppState.lang === 'ar' ? secObj.ar : secObj.en) : '';
+          summaryEl.textContent = dict.sectorSummary(secName, count);
+        }
+      }
+    }
+
+    /**
+     * Handles sector filter selection and re-renders KPI cards with animation.
+     */
+    function selectSector(sectorId) {
+      AppState.selectedSector = sectorId;
+      renderSectorFilterBar();
+      renderKpiCards(true);
+    }
+
+    /**
+     * Renders structured KPI cards with Baseline, Target, Actual, Attainment bar, and Variance.
+     */
+    function renderKpiCards(animate = true) {
+      const grid = document.getElementById('kpiCardsGrid');
+      if (!grid) return;
+
+      const dict = I18N[AppState.lang];
+      const filtered = AppState.selectedSector === 'all'
+        ? KPI_ITEMS
+        : KPI_ITEMS.filter((k) => k.sector === AppState.selectedSector);
+
+      grid.innerHTML = filtered.map((kpi) => {
+        const { attainment, clampedAttainment, variancePct } = computeKpiMetrics(kpi);
+        const badge = getStatusBadge(kpi.status);
+        const title = AppState.lang === 'ar' ? kpi.arTitle : kpi.enTitle;
+        const note = AppState.lang === 'ar' ? kpi.arNote : kpi.enNote;
+        const unit = AppState.lang === 'ar' ? kpi.unitAr : kpi.unitEn;
+        const sectorObj = SECTORS.find((s) => s.id === kpi.sector);
+        const sectorName = sectorObj ? (AppState.lang === 'ar' ? sectorObj.ar : sectorObj.en) : '';
+
+        const varianceSign = variancePct > 0 ? '+' : '';
+        const varianceColor = variancePct >= 0
+          ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/25'
+          : 'text-amber-800 dark:text-amber-300 bg-amber-500/10 border-amber-500/25';
+
+        const barColor = kpi.status === 'exceeded'
+          ? 'from-tealWater-600 to-emerald-500'
+          : kpi.status === 'watch'
+            ? 'from-amber-500 to-goldAccent-500'
+            : 'from-navy-800 to-tealWater-500';
+
+        return `
+          <article class="surface-card rounded-2xl p-5 sm:p-6 shadow-institutional flex flex-col justify-between gap-5">
+            <!-- Top Row: Code + Sector + Status Badge -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-md surface-alt border text-theme-secondary tabular-nums">
+                  ${kpi.code} • ${sectorName}
+                </span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${badge.classes}">
+                  ${badge.label}
+                </span>
+              </div>
+
+              <h3 class="text-base sm:text-lg font-extrabold text-theme-primary font-display leading-snug">
+                ${title}
+              </h3>
+            </div>
+
+            <!-- Baseline / Target / Actual Metrics Box -->
+            <div class="grid grid-cols-3 gap-2.5 rounded-xl surface-alt border p-3 text-center">
+              <div class="space-y-0.5">
+                <span class="block text-[11px] font-medium text-theme-muted">${dict.baselineLabel}</span>
+                <span class="block text-sm sm:text-base font-bold text-theme-secondary tabular-nums">
+                  ${toLocalizedDigits(kpi.baseline)} <span class="text-[11px] font-normal">${unit}</span>
+                </span>
+              </div>
+
+              <div class="space-y-0.5 border-x border-theme px-1">
+                <span class="block text-[11px] font-medium text-theme-muted">${dict.targetLabel}</span>
+                <span class="block text-sm sm:text-base font-bold text-navy-900 dark:text-sky-300 tabular-nums">
+                  ${toLocalizedDigits(kpi.target)} <span class="text-[11px] font-normal">${unit}</span>
+                </span>
+              </div>
+
+              <div class="space-y-0.5">
+                <span class="block text-[11px] font-bold text-tealWater-600 dark:text-tealWater-400">${dict.actualLabel}</span>
+                <span class="block text-sm sm:text-base font-extrabold text-theme-primary tabular-nums">
+                  ${toLocalizedDigits(kpi.actual)} <span class="text-[11px] font-semibold">${unit}</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Attainment Bar & Variance -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-theme-secondary">
+                  ${dict.attainmentLabel}: <strong class="text-theme-primary tabular-nums">${toLocalizedDigits(attainment)}%</strong>
+                </span>
+                <span class="px-2 py-0.5 rounded-md border font-bold tabular-nums ${varianceColor}">
+                  ${dict.varianceLabel}: ${varianceSign}${toLocalizedDigits(variancePct)}%
+                </span>
+              </div>
+
+              <div class="w-full h-2.5 rounded-full surface-alt border overflow-hidden">
+                <div
+                  data-target-width="${clampedAttainment}%"
+                  class="kpi-bar-fill h-full rounded-full bg-gradient-to-r ${barColor}"
+                  style="width: ${animate ? '0%' : clampedAttainment + '%'};"
+                ></div>
+              </div>
+
+              <p class="text-xs text-theme-secondary leading-relaxed pt-1">
+                ${note}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (animate) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            grid.querySelectorAll('.kpi-bar-fill').forEach((bar) => {
+              bar.style.width = bar.getAttribute('data-target-width');
+            });
+          }, 70);
+        });
+      }
+    }
+
+    /**
+     * Smoothly animates numeric counter readouts inside a container.
+     */
+    function animateCounters(scopeEl = document) {
+      const counters = scopeEl.querySelectorAll('.gauge-counter');
+      const duration = 1100;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        // Ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        counters.forEach((el) => {
+          const target = parseFloat(el.getAttribute('data-target-val')) || 0;
+          const unit = el.getAttribute('data-unit') || '';
+          const current = (target * eased).toFixed(1);
+          el.textContent = `${toLocalizedDigits(current)}${unit}`;
+        });
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    /**
+     * Sets up IntersectionObserver for smooth scroll reveal animations.
+     */
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      document.querySelectorAll('.reveal-item').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    /**
+     * Renders all dynamic sections and animates hero composite bar.
+     */
+    function renderAllDynamicSections(animate = true) {
+      renderRadialGauges(animate);
+      renderSectorFilterBar();
+      renderKpiCards(animate);
+
+      const heroBar = document.getElementById('heroCompositeBar');
+      if (heroBar) {
+        heroBar.style.width = animate ? '0%' : '88.4%';
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            heroBar.style.width = '88.4%';
+          }, 120);
+        });
+      }
+    }
+
+    /**
+     * Initialization on DOM ready.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTranslations();
+      renderAllDynamicSections(true);
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
